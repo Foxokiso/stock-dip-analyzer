@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.4.0 (2026-12-07)
+
+Adds the Options desk.
 
 ### Added
 - **Cloudflare sync Worker skeleton** (`sync-worker/`): a Cloudflare Worker backed by D1 (`stock-dip-analyzer-sync`) for GitHub OAuth desktop sign-in (`POST /auth/start` with verification code and per-IP caps, `GET/POST /auth/login` with device-code confirmation, `GET /auth/callback` bound to an `HttpOnly` browser cookie, `POST /auth/poll` atomic session claim, `POST /auth/logout`) and revision-checked, memory-capped per-user cloud sync (`GET /api/me`, `GET /api/sync`, `PUT /api/settings` up to 64 KB, `PUT /api/watchlist` up to 200 tickers, `PUT/DELETE /api/tickets/:id` up to 100 active saved orders with tombstones). Client integration in the Electron app and setting `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` wait on the GitHub OAuth App (`sync-worker/cloudflare.config.ts`, `sync-worker/migrations/*.sql`, `sync-worker/src/*.ts`; `sync-worker/test/worker.test.ts`).

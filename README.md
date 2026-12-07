@@ -55,9 +55,14 @@ npm start
 
 `npm run doctor` checks your machine first and prints the fix for anything that would stop the app; [Run locally](#run-locally) has the details. Built with Electron 45, React 19 and Vite 7, with a C++20 core checked against the JavaScript by parity suites, and CI on Linux and Windows.
 
-## What's new in 2.3.1
+## What's new in 2.4.0
 
-2.3.1 is the first version published as a download.
+- **The Options desk** (**Go → Options**, Ctrl+6). Pick contracts from a ticker's options chain, see the cost, maximum gain and loss, breakevens and payoff at expiration beside the draft order, then **Copy Order Ticket** for Robinhood Legend or Fidelity Trader+ Web. No brokerage account is linked, and whether a broker's ticket fills itself from one paste is still untested ([docs/options-order-transfer.md](docs/options-order-transfer.md)).
+- **Unusual volume** on the Options desk: contracts trading above their open interest get a **UV** badge and a list with their ratio and estimated premium.
+- **Releases from the Actions tab** (**Release → Run workflow**), and CI that retries a stalled Ubuntu mirror instead of waiting on it.
+- The repository also holds a Cloudflare sync Worker (`sync-worker/`) for a future GitHub sign-in and cloud sync. The app does not use it yet.
+
+From 2.3.1, the first version published as a download:
 
 - **One file to install on Windows.** Download `stock-dip-analyzer-x64-setup.exe` and run it; see [Download](#download).
 - **No freeze on a broken Finviz futures page.** A page of unclosed `<script>` tags could hold the window for as long as the page was large; it is now refused in milliseconds.
