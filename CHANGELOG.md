@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Security
+- `npm audit` no longer reports a critical or a high finding. `package.json` now has `overrides` that move cross-spawn 7.0.6 → 7.1.2 (command and argument injection on Windows in 7.0.0 to 7.1.0; reached through electron-builder, ESLint and cross-env) and tar 7.5.22 → 8.1.4 (symlink escapes and archive-parser bugs in 8.0.1 and earlier; reached through electron-builder and node-gyp, whose own ranges stop at 7.x). Neither package ships in the installer. The full audit goes from 1 critical, 1 high and 11 moderate findings to 11 moderate, all in electron-builder's minimatch and glob dependencies; the *Security* section of `README.md` now says so instead of "0 high and 20 moderate". Tests, lint, the renderer build and a Linux `.deb` and AppImage build pass with the overrides `tests/buildToolAdvisories.test.js` fails if a later dependency refresh drops either override and the lockfile falls back to a vulnerable copy (`package.json`, `package-lock.json`, `README.md`; `tests/buildToolAdvisories.test.js`).
+
 ## 2.4.0 (2026-12-07)
 
 Adds the Options desk.
