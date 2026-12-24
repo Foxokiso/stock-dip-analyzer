@@ -46,3 +46,6 @@ sync-worker/.env*
 
 # The alert sound's source WAV, written by src/scripts/generate_audio.py; only the MP3 ships
 src/assets/*.wav
+
+# HarnessKit session logs, written by a coding-agent plugin on every stop
+.harnesskit/session-logs/
