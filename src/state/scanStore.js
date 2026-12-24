@@ -12,6 +12,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { analyzeStock } from '../utils/scoring.js';
 import { getYahooQuote, canRaiseTechnicalAlert } from '../utils/marketData.js';
 import { formatPrice } from '../utils/format.js';
+import { readVolumeProfile } from '../utils/volumeScore.js';
 import { parseFinvizScreenerPage } from '../utils/finviz.js';
 import { fetchYahooChart } from '../utils/chartCache.js';
 import { createQueue, drainQueue, createLimiter } from '../utils/pool.js';
@@ -134,7 +135,9 @@ const fetchQuote = async (chart, symbol) => {
     const { json, fetchedAt } = await chart(symbol);
     const result = json?.chart?.result?.[0];
     if (!result) throw new Error(json?.chart?.error?.description || `Yahoo Finance returned no chart for ${symbol}.`);
-    return { meta: result.meta || {}, ...getYahooQuote(result, { range: '1mo', fetchedAt }) };
+    const quote = getYahooQuote(result, { range: '1mo', fetchedAt });
+    // For the Score A/B desk only: no score, alert or other desk reads it.
+    return { meta: result.meta || {}, ...quote, volumeProfile: readVolumeProfile(result, quote) };
 };
 
 // Null when the chart has no price or too little history. A failed request

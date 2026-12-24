@@ -831,3 +831,19 @@ test('a Photonics refresh keeps a failed symbol\'s previous quote marked stale, 
     assert.ok(down.stocks.every(stock => stock.stale === true));
     assert.equal(down.completedAt, null);
 });
+
+test('each scored row carries what its chart says about volume, and the score itself ignores it', async () => {
+    const withVolume = (volume) => { const json = yahoo(); json.chart.result[0].indicators.quote[0].volume = Array(22).fill(volume); return json; };
+    const scoresWith = async (volume) => {
+        resetScans();
+        clearChartCache();
+        const { invoke } = bridge({ pages: (page) => (page === 0 ? losersPage(0, { count: 2 }) : table([])), yahooFor: () => withVolume(volume) });
+        return (await startScan(params(2), { invoke })).stocks;
+    };
+    const [thin] = await scoresWith(100);
+    const [busy] = await scoresWith(5_000_000);
+    assert.equal(thin.analysis.quote.volumeProfile.available, true);
+    assert.equal(thin.analysis.quote.volumeProfile.typicalVolume, 100);
+    assert.equal(busy.analysis.quote.volumeProfile.typicalVolume, 5_000_000);
+    assert.equal(thin.recoveryProbability, busy.recoveryProbability);
+});

@@ -322,6 +322,7 @@ const DESKS = [
     { label: 'Oil Watch', hash: '#/oil', accelerator: 'CmdOrCtrl+4' },
     { label: 'Discovery', hash: '#/discovery', accelerator: 'CmdOrCtrl+5' },
     { label: 'Options', hash: '#/options', accelerator: 'CmdOrCtrl+6' },
+    { label: 'Score A/B', hash: '#/compare', accelerator: 'CmdOrCtrl+7' },
     { label: 'Settings', hash: '#/settings', accelerator: 'CmdOrCtrl+,' },
 ];
 const PROJECT_URL = 'https://github.com/Foxokiso/stock-dip-analyzer';
