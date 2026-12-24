@@ -1,0 +1,77 @@
+/* Score A/B desk — Pierce/27 skin. Imported by src/pages/ScoreCompare.jsx.
+ * Role tokens only; every rule is scoped to .compare-page. The verdict chips follow
+ * the Overview's (dashboard.css): a wash on the darkest opaque surface keeps 4.5:1.
+ */
+.compare-page {
+  --cmp-danger-lift: oklch(from var(--danger) calc(l + (1 - l) * var(--m3)) c h);
+  --cmp-wash-ok-07: color-mix(in oklch, var(--success) 7%, transparent);
+  --cmp-wash-bad-07: color-mix(in oklch, var(--danger) 7%, transparent);
+}
+.compare-page :is(button, a, input, summary):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.compare-page .desk-heading p { max-width: 720px; line-height: 1.6; }
+.compare-page .is-up { color: var(--success); }
+.compare-page .is-down { color: var(--cmp-danger-lift); }
+.compare-page .is-muted { color: var(--text-muted); }
+.compare-page .centered { text-align: center; }
+
+.compare-page .cmp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gap-sm); margin: 0 0 var(--gap); }
+.compare-page .cmp-tile { padding: 14px 16px; }
+.compare-page .cmp-tile dt { font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); font-family: var(--font-heading); }
+.compare-page .cmp-tile dd { margin: 6px 0 0; font-family: var(--font-mono); font-size: 20px; color: var(--text-main); }
+.compare-page .cmp-tile small { display: block; margin-top: 4px; font-size: 11px; color: var(--text-muted); font-family: var(--font-body); }
+
+.compare-page .cmp-rules { padding: 14px 18px; font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+.compare-page .cmp-rules summary { cursor: pointer; color: var(--text-main); font-family: var(--font-heading); border-radius: var(--radius-sm); }
+.compare-page .cmp-rules ul { margin: 12px 0; padding-left: 18px; }
+.compare-page .cmp-rules li { margin-bottom: 6px; }
+.compare-page .cmp-rules strong { color: var(--text-main); font-weight: 500; }
+
+.compare-page .cmp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: var(--gap) 0 var(--gap-sm); font-size: 12px; color: var(--text-muted); }
+.compare-page .cmp-toolbar label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-main); cursor: pointer; }
+.compare-page .cmp-toolbar input { accent-color: var(--primary); }
+.compare-page .cmp-toolbar .btn { margin-left: auto; padding: 6px 14px; font-size: 12px; }
+
+/* position: the scroll box must contain anything absolutely positioned inside it. */
+.compare-page .cmp-table-panel { position: relative; padding: 0; overflow-x: auto; }
+.compare-page .cmp-table { width: 100%; min-width: 1060px; }
+.compare-page .cmp-table thead th { padding: 12px 10px; background: var(--bg-card-hover); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.compare-page .cmp-table thead th.numeric { text-align: right; }
+.compare-page .cmp-table thead th.centered { text-align: center; }
+.compare-page .cmp-table :is(tbody th, td) { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare-page .cmp-table tbody th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.compare-page .cmp-table :is(th, td):first-child { padding-left: 18px; }
+.compare-page .cmp-row.is-moved th { box-shadow: inset 2px 0 var(--primary); }
+.compare-page .cmp-symbol { color: var(--text-main); font-weight: 600; text-underline-offset: 3px; border-radius: var(--radius-sm); }
+.compare-page .cmp-symbol:hover { color: var(--primary); }
+.compare-page .cmp-stale { display: block; margin-top: 4px; font-size: 10px; color: var(--warning); }
+.compare-page .cmp-under { display: block; margin-top: 3px; font-size: 11px; white-space: nowrap; }
+.compare-page .cmp-change { font-size: 14px; font-weight: 600; }
+.compare-page .cmp-why { font-family: var(--font-body); font-size: 12px; line-height: 1.5; color: var(--text-main); }
+.compare-page .cmp-why ul { list-style: none; margin: 0; padding: 0; }
+.compare-page .cmp-why li { padding-left: 38px; text-indent: -38px; }
+.compare-page .cmp-points { display: inline-block; width: 32px; text-indent: 0; font-family: var(--font-mono); }
+
+.compare-page .cmp-chip {
+  --verdict-wash: transparent;
+  display: inline-block;
+  min-width: 112px;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(var(--verdict-wash), var(--verdict-wash)) var(--bg-dark);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.compare-page .cmp-chip--strong-buy { --verdict-wash: var(--wash-ok-14); color: var(--success); border-color: var(--success-46); }
+.compare-page .cmp-chip--buy { --verdict-wash: var(--cmp-wash-ok-07); color: var(--success); border-color: var(--success-46); }
+.compare-page .cmp-chip--hold { --verdict-wash: var(--wash-warn-14); color: var(--warning); border-color: var(--line-strong); }
+.compare-page .cmp-chip--sell { --verdict-wash: var(--cmp-wash-bad-07); color: var(--cmp-danger-lift); border-color: var(--danger-46); }
+.compare-page .cmp-chip--strong-sell { --verdict-wash: var(--wash-bad-14); color: var(--cmp-danger-lift); border-color: var(--danger); }
+
+.compare-page .cmp-picks { display: inline-flex; gap: 6px; }
+.compare-page .cmp-pick { min-width: 34px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text-main); font-family: var(--font-mono); font-size: 12px; font-weight: 600; cursor: pointer; }
+.compare-page .cmp-pick:hover { border-color: var(--primary); }
+.compare-page .cmp-pick[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--ink); }
+.compare-page .cmp-more { display: block; margin: 16px auto; }

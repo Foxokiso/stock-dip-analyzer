@@ -7,6 +7,7 @@ import { formatCompact, formatPct, formatPrice, formatQuoteTime } from '../utils
 import { summarizeStocks } from '../utils/dashboardStats.js';
 import { useSettings } from '../state/settingsContext.js';
 import { getScan, scanAge, scanKey, startScan, useScan } from '../state/scanStore.js';
+import { readSavedSector, saveSector, scanParamsOf } from '../state/scanScope.js';
 import { getInvoke } from '../utils/bridge.js';
 import { useVisibleInterval } from '../utils/useVisibleInterval.js';
 import '../styles/pages/dashboard.css';
@@ -34,27 +35,6 @@ const SETTINGS_SORT = {
 };
 const LEGACY_SORT = { key: null, dir: 'desc' };
 const resolveDefaultSort = (sort) => SETTINGS_SORT[sort] ?? LEGACY_SORT;
-
-// The last sector pick. Storage can be denied or full (site data blocked, quota);
-// the Overview then starts on "Any Sector" and simply does not remember the pick.
-const SECTOR_KEY = 'dipAnalyzerSector';
-const readSavedSector = () => {
-    try {
-        return localStorage.getItem(SECTOR_KEY) || '';
-    } catch {
-        return '';
-    }
-};
-const saveSector = (sector) => {
-    try {
-        localStorage.setItem(SECTOR_KEY, sector);
-    } catch {
-        // Not remembered this session; the scan itself is unaffected.
-    }
-};
-
-// scanStore parameters for a scope picked on this page.
-const scanParamsOf = (scope, excludedKey) => ({ sector: scope.sector, excludedSectors: excludedKey ? excludedKey.split(',') : [], targetCount: scope.depth });
 
 // ─── Sorting ──────────────────────────────────────────────────────────────────
 const getSortValue = (s, key) => {

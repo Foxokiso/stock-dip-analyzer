@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Score A/B desk** (`#/compare`, **Go → Score A/B**, Ctrl+7), an experiment for deciding whether volume belongs in the score. For the Overview's own scan it shows today's score (A) beside the same score with volume judged into it (B), the points and reason for each difference, how many ratings change, and an A or B pick per stock that is counted and kept on this computer. B moves A by up to 10 points for today's volume against a typical day, by 10 for whether up days or down days trade more, by −10 for a stock that typically trades under $5M a day, and cannot rate one under $1M a day above Hold. With fewer than 10 earlier sessions of volume B is unavailable. The limits are a first guess, not backtested. The Overview, alerts, stock page and native core keep today's score (`src/pages/ScoreCompare.jsx`, `src/utils/volumeScore.js`, `src/state/comparePicks.js`, `src/state/scanScope.js`, `src/state/scanStore.js`, `main.cjs`; `tests/volumeScore.test.js`, `tests/scanStore.test.js`, `tests/appMenu.test.js`, `scripts/verify-ui.mjs`).
+
 ## 2.4.0 (2026-12-07)
 
 Adds the Options desk.

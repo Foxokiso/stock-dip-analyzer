@@ -41,6 +41,7 @@ const ROUTES=[
  {path:'/#/stock/AAPL',title:'AAPL — Stock',root:'.stock-details',heading:/AAPL/,notices:['Market data requires the desktop app connection. No sample quotes are shown.','Finviz statistics and news require the desktop app connection.','Failed to load 1-month chart data for AAPL.','52-week position unavailable']},
  {path:'/#/options',title:'Options',root:'.options-page',heading:/Options strategy/,notices:['Choose a ticker']},
  {path:'/#/options/AAPL',title:'AAPL — Options',root:'.options-page',heading:/Options strategy/,notices:['Options chain unavailable','The options chain requires the desktop app connection. No sample quotes are shown.','No legs yet. Choose a contract in the chain above.']},
+ {path:'/#/compare',title:'Score A/B',root:'.compare-page',heading:/Score A\/B/,notices:['Market data requires the desktop app connection. No sample quotes are shown.','Nothing to compare yet.']},
  {path:'/#/settings',title:'Settings',root:'.settings-page',heading:/^Settings$/,notices:['Minimum score applies to Bullish alerts only; breakout, breakdown and bearish alerts are raised regardless of score.','Not reported by Yahoo’s chart endpoint','Technical alerts use only quotes whose own timestamp is at most 5 minutes old.']},
  {path:'/#/stock/',title:'Page not found',root:null,heading:/Page not found/,notices:[]},
 ];
@@ -733,6 +734,45 @@ await noStorage.close();
   assert.equal(await overflowAt(page),null,`the options desk (${name}) overflows at 390 px`);
   await page.close();
  }
+ await context.close();
+}
+// Score A/B desk: the Photonics basket with the recorded AAPL and PLUG charts under its
+// first two names (test-only), the rest unavailable. AAPL's heavy down day moves 40 (Hold)
+// to 30 (Sell); PLUG's volume changes nothing; a name without a chart has no A and no B. A
+// pick is counted, survives a reload and can be taken back, and the Overview keeps A.
+{
+ const context=await browser.newContext({viewport:{width:1440,height:1050}});
+ await context.addInitScript(()=>{ if (window===window.top) localStorage.setItem('dipAnalyzerSector','photonics'); });
+ const compare=await watch(await context.newPage());
+ await stubBridge(compare,{charts:{'LITE 1mo 1d':await fixture('yahoo-chart-AAPL-1mo-2026-10-30.json'),'COHR 1mo 1d':await fixture('yahoo-chart-PLUG-1mo-2026-10-30.json')}});
+ await compare.goto(baseUrl+'/#/compare');
+ const desk=compare.locator('.compare-page');
+ const row=symbol=>desk.locator('.cmp-row',{hasText:symbol});
+ const text=async locator=>(await locator.innerText()).replace(/\s+/g,' ');
+ const picks=desk.locator('.cmp-tile',{hasText:/your picks/i});
+ await row('LITE').getByText('Sell (30)',{exact:true}).waitFor();
+ assert.equal(await desk.locator('.cmp-row').count(),8);
+ assert.equal(await desk.locator('.cmp-row .cmp-symbol').first().innerText(),'LITE','a changed rating is listed first');
+ assert.match(await text(row('LITE')),/Hold \(40\) Sell \(30\) −10 −10 1\.83× a typical day on a down day: heavy selling/);
+ assert.match(await text(row('COHR')),/Strong Sell \(15\) Strong Sell \(15\) 0 .* Same$/);
+ assert.match(await text(row('IPGP')),/Unavailable Unavailable — There is no score A to compare with\. —$/);
+ await compare.screenshot({path:artifactDir+'/score-compare.png',fullPage:true});
+ await desk.getByLabel('Only stocks whose rating changes').check();
+ assert.equal(await desk.locator('.cmp-row').count(),1);
+ const preferB=compare.getByRole('button',{name:'Prefer score B for LITE'});
+ await preferB.click();
+ assert.match(await text(picks),/A 0 · B 1/);
+ await compare.reload();
+ await compare.locator('.cmp-pick[aria-pressed="true"]').waitFor();
+ assert.match(await text(picks),/A 0 · B 1/,'the pick did not survive a reload');
+ await preferB.click();
+ assert.match(await text(picks),/A 0 · B 0/);
+ assert.equal(await overflowAt(compare),null,'the Score A/B desk overflows at 1440 px');
+ await compare.setViewportSize({width:390,height:844});
+ assert.equal(await overflowAt(compare),null,'the Score A/B desk overflows at 390 px');
+ await compare.setViewportSize({width:1440,height:1050});
+ await compare.goto(baseUrl+'/#/');
+ await compare.locator('.dash-row',{hasText:'LITE'}).getByText('Hold (40)',{exact:true}).waitFor();
  await context.close();
 }
 assert.deepEqual(errors,[]);
